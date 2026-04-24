@@ -4,7 +4,7 @@ Tags: passwordless, webauthn, secure, passkeys, login
 Requires at least: 6.0
 Requires PHP: 7.4
 Tested up to: 6.9
-Stable tag: 1.2.4
+Stable tag: 1.2.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,13 @@ Yes! The plugin offers a variety of filters and actions that allow developers to
 For a complete list of available hooks and examples, refer to the plugin’s codebase.
 
 == Changelog ==
+= 1.2.5 2026-04-24 =
+* Add - Added support for `Sherlocked` authenticator with its AAGUID.
+* Add - Added support for `Sticky Password Manager` authenticator with its AAGUID.
+* Add - Added support for `Passwall` authenticator with its AAGUID.
+* Add - Added support for `Burp Suite Navigation Recorder` authenticator with its AAGUID.
+* Fix - Fixed an issue where 180 and 365 days could not be saved as cleanup periods.
+
 = 1.2.4 2026-01-30 =
 * Add - Added support for `Heimlane Vault` authenticator with its AAGUID.
 * Fix - Resolved compatibility issues where 2FA plugins would block passkey login.
