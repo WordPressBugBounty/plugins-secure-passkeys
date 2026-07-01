@@ -3,8 +3,8 @@ Contributors: endisha
 Tags: passwordless, webauthn, secure, passkeys, login
 Requires at least: 6.0
 Requires PHP: 7.4
-Tested up to: 6.9
-Stable tag: 1.2.5
+Tested up to: 7.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -33,6 +33,9 @@ Secure Passkeys integrates effortlessly into WordPress, allowing users to regist
 * **Activity Logging:**  Monitor activity logs and track last login/registration of passkeys.
 * **Multiple Passkeys:** Supports multiple passkey registrations per user, with the option to set a registration limit or allow unlimited registrations.
 * **Role Restrictions:** Restrict and exclude specific user roles from using passkey authentication.
+* **Passkey Autofill:** Passkeys automatically appear as a suggestion when clicking the username field — no button click required.
+* **Rate Limiting:** Configurable rate limiting on login attempts to protect against automated attacks.
+* **Long-lived Session:** Control whether passkey logins set a persistent session cookie or end when the browser is closed.
 * **Customizable Settings:**  Adjust timeout settings for passkey registration and login.
 * **User Verification:** Enforce user verification for enhanced security.
 * **Frontend Customization:** Easily customize frontend themes or add your own with basic frontend skills.
@@ -117,6 +120,29 @@ add_filter('secure_passkeys_login_redirect_url', function ($redirect_to) {
 });
 `
 
+**Example – Redirect to Previous Page:**
+
+The snippet below redirects users back to the page they came from while ignoring the default WordPress login page and the admin area:
+
+`
+add_filter('secure_passkeys_login_redirect_url', function ($redirect_to) {
+    $referer = wp_get_referer();
+
+    if (!$referer) {
+        return $redirect_to;
+    }
+
+    $path = wp_parse_url($referer, PHP_URL_PATH);
+
+    // Ignore wp-login.php and wp-admin
+    if (str_contains($path, 'wp-login.php') || str_starts_with($path, '/wp-admin')) {
+        return $redirect_to;
+    }
+
+    return wp_validate_redirect($referer, $redirect_to);
+});
+`
+
 **Example – Redirect Based on User Role:**
 
 This example redirects users based on their assigned role.
@@ -149,6 +175,21 @@ Yes! The plugin offers a variety of filters and actions that allow developers to
 For a complete list of available hooks and examples, refer to the plugin’s codebase.
 
 == Changelog ==
+
+= 1.3.0 2026-07-01 =
+* Security - Important security improvements based on a third-party audit. We strongly recommend updating to this version.
+* Add - On supported browsers, passkeys now appear automatically in the browser's autofill dropdown when you click the username field on the login page, so you can sign in without clicking any button.
+* Add - Added support for `AVG Password Manager` authenticator with its AAGUID.
+* Add - Added support for `Avira Password Manager` authenticator with its AAGUID.
+* Add - Added support for `Avast Password Manager` authenticator with its AAGUID.
+* Add - Added support for `Norton Password Manager` authenticator with its AAGUID.
+* Add - Admins can now set a rate limit on login attempts to protect against automated attacks, configurable from General Settings.
+* Add - New "Long-lived Session" option in General Settings to control whether passkey logins keep you signed in after closing the browser (enabled by default).
+* Tweak - Post-login redirect now correctly sends users to the right page after signing in, and any page passing a redirect_to parameter will be respected.
+* Tweak - Improved the message shown when a passkey login is cancelled or no passkey is found, making it clearer for users.
+* Fix - Database is now automatically updated when upgrading the plugin, so no manual steps are needed after an update.
+* Fix - Updated the plugin admin page UI to be compatible with the new WordPress 7.0 version.
+
 = 1.2.5 2026-04-24 =
 * Add - Added support for `Sherlocked` authenticator with its AAGUID.
 * Add - Added support for `Sticky Password Manager` authenticator with its AAGUID.
@@ -195,6 +236,9 @@ For a complete list of available hooks and examples, refer to the plugin’s cod
 * Initial release.
 
 == Upgrade Notice ==
+= 1.3.0 =
+Important security release based on a third-party audit. Also adds passkey autofill, rate limiting, and a long-lived session option. Upgrade immediately.
+
 = 1.0.0 =
 This is the initial release of the Secure Passkeys plugin.
 
